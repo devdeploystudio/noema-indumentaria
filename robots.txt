@@ -1,0 +1,6 @@
+# TODO: confirmar/actualizar la URL real al deployar
+User-agent: *
+Allow: /
+Disallow: /pages/admin/
+
+Sitemap: https://devdeploystudio.github.io/noema-indumentaria/sitemap.xml

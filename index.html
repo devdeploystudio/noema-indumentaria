@@ -6,7 +6,7 @@
 <script>if (!location.hostname.endsWith("github.io")) document.getElementById("siteBase").href = "/";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOEMA · Indumentaria atemporal</title>
-<meta name="description" content="NOEMA: indumentaria atemporal y accesorios de cuero con materiales nobles y cortes precisos. Envío a todo el país, cambios sin cargo y pago 100% seguro. Sitio de e-commerce de demostración (portfolio).">
+<meta name="description" content="NOEMA: indumentaria atemporal y accesorios de cuero con materiales nobles y cortes precisos. Envío a todo el país, cambios sin cargo y pago 100% seguro.">
 <meta name="theme-color" content="#211f1c">
 <link rel="icon" type="image/svg+xml" href="assets/img/brand/favicon.svg">
 
@@ -15,6 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOEMA">
 <meta property="og:locale" content="es_AR">
+<link rel="canonical" href="https://devdeploystudio.github.io/noema-indumentaria/">
 <meta property="og:url" content="https://devdeploystudio.github.io/noema-indumentaria/">
 <meta property="og:title" content="NOEMA · Indumentaria atemporal">
 <meta property="og:description" content="NOEMA: indumentaria atemporal y accesorios de cuero con materiales nobles y cortes precisos. Envío a todo el país, cambios sin cargo y pago 100% seguro.">
@@ -35,7 +36,8 @@
 <link rel="stylesheet" href="assets/css/chrome.css">
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/shop.css">
-<link rel="stylesheet" href="assets/css/cart-checkout.css">
+<link rel="stylesheet" href="assets/css/cart-checkout.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="assets/css/cart-checkout.css"></noscript>
 <link rel="stylesheet" href="assets/css/footer.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 <link rel="preload" as="image" href="assets/img/campaign/campaign-hero.jpg" fetchpriority="high">
