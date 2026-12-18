@@ -204,3 +204,8 @@
 .checkout__order{ color: var(--muted); margin-bottom:10px; }
 .checkout__success-actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
 .checkout__success-actions svg{ stroke:currentColor; fill:none; stroke-width:1.8; }
+
+/* aviso propio de los formularios de email (reemplaza el globito del navegador) */
+.form-error{ margin-top:8px; font-size:13px; line-height:1.35; color:var(--danger); text-align:left; }
+.newsletter__form .form-error{ flex-basis:100%; font-weight:500; }
+.newsletter__form input.is-invalid{ border-color: var(--danger); }

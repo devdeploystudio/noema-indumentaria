@@ -1,5 +1,6 @@
 import { $ } from './dom.js';
 import { showToast } from './toast.js';
+import { emailError, showEmailError, clearEmailError } from './email-check.js';
 import { validateForm } from './checkout.js';
 import { DEMO_ORDERS } from './data.js';
 
@@ -27,6 +28,10 @@ const newsletterForm = $('#newsletterForm');
 if (newsletterForm) {
   newsletterForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const input = e.target.querySelector('input[type="email"]');
+    const err = emailError(input.value);
+    if (err) { showEmailError(input, err); return; }
+    clearEmailError(input);
     showToast('¡Gracias por sumarte! Revisá tu email.');
     e.target.reset();
   });

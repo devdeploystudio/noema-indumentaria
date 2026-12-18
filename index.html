@@ -29,9 +29,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/chrome.css">
 <link rel="stylesheet" href="assets/css/home.css">
@@ -40,12 +40,13 @@
 <noscript><link rel="stylesheet" href="assets/css/cart-checkout.css"></noscript>
 <link rel="stylesheet" href="assets/css/footer.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/fx.css">
 <link rel="preload" as="image" href="assets/img/campaign/campaign-hero.jpg" fetchpriority="high">
 </head>
 <body>
 
 <div class="preloader" id="preloader">
-  <span class="preloader__mark">NOEMA</span>
+  <img class="preloader__logo" src="assets/img/brand/logo.svg" alt="NOEMA">
   <span class="preloader__rule"></span>
 </div>
 
@@ -66,8 +67,8 @@
         <p class="kicker">Bienvenida</p>
         <h3>15% OFF en tu primera compra</h3>
         <p>Sumate a nuestra lista y recibí el código al instante, más novedades y accesos anticipados a cada colección.</p>
-        <form class="promo-modal__form" id="promoForm">
-          <input type="email" placeholder="tu@email.com" required aria-label="Email">
+        <form class="promo-modal__form" id="promoForm" novalidate>
+          <input type="email" placeholder="tu@email.com" required aria-label="Email" autocomplete="email">
           <button type="submit" class="btn btn--primary btn--block">Quiero mi descuento</button>
         </form>
         <button class="promo-modal__skip" id="promoSkip" type="button">No gracias, prefiero pagar precio completo</button>
@@ -141,7 +142,6 @@
     <div class="hero__scrim"></div>
   </div>
   <div class="hero__content">
-    <p class="hero__eyebrow reveal">Colección Primavera/Verano</p>
     <h1 class="hero__title">
       <span class="reveal reveal-1">Elegancia</span>
       <span class="reveal reveal-2">atemporal</span>
@@ -152,117 +152,137 @@
       <a href="#colecciones" class="btn btn--ghost">Colecciones</a>
     </div>
   </div>
+  <div class="hangtag" aria-hidden="true">
+    <span class="hangtag__string"></span>
+    <span class="hangtag__card"><i></i><b>Nueva colección</b><em>SS / 26</em><u>N° 001</u></span>
+  </div>
+  <div class="hero__foot" aria-hidden="true"><span>Primavera / Verano</span><span>Buenos Aires</span><span>Scrolleá ↓</span></div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Nueva colección</span><span>·</span><span>Materiales nobles</span><span>·</span><span>Envío a todo el país</span><span>·</span><span>Edición limitada</span><span>·</span>
-    <span>Nueva colección</span><span>·</span><span>Materiales nobles</span><span>·</span><span>Envío a todo el país</span><span>·</span><span>Edición limitada</span><span>·</span>
-    <span>Nueva colección</span><span>·</span><span>Materiales nobles</span><span>·</span><span>Envío a todo el país</span><span>·</span><span>Edición limitada</span><span>·</span>
-    <span>Nueva colección</span><span>·</span><span>Materiales nobles</span><span>·</span><span>Envío a todo el país</span><span>·</span><span>Edición limitada</span><span>·</span>
-  </div>
-</div>
-
-<!-- BENEFICIOS -->
-<section class="features">
-  <h2 class="sr-only">Beneficios</h2>
-  <div class="wrap features__grid">
-    <div class="feature reveal">
-      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/></svg>
-      <h3>Envío a todo el país</h3>
-      <p>Gratis desde $80.000. Entregas en 24/72hs en CABA y GBA.</p>
-    </div>
-    <div class="feature reveal reveal-1">
-      <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>
-      <h3>Cambios sin cargo</h3>
-      <p>30 días para cambiar tu talle o color sin costo extra.</p>
-    </div>
-    <div class="feature reveal reveal-2">
-      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
-      <h3>Pago 100% seguro</h3>
-      <p>Tarjetas, Mercado Pago y transferencia. Datos encriptados.</p>
-    </div>
-    <div class="feature reveal reveal-3">
-      <svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg>
-      <h3>Soporte real</h3>
-      <p>Te ayudamos por WhatsApp de 9 a 19hs, todos los días hábiles.</p>
+<!-- ETIQUETAS DE CUIDADO -->
+<section class="labels" id="beneficios">
+  <div class="labels__in">
+    <h2 class="labels__title">Cada prenda<br>sale con <em>cuatro</em> promesas</h2>
+    <div class="labels__row">
+      <article class="wl" style="--r:-1.6deg">
+        <span class="wl__top">Envío</span>
+        <h3>A todo el país</h3>
+        <p>Gratis desde $80.000. Entregas en 24/72hs en CABA y GBA.</p>
+        <span class="wl__code">01 / 04</span>
+      </article>
+      <article class="wl" style="--r:1.2deg">
+        <span class="wl__top">Cambios</span>
+        <h3>Sin cargo</h3>
+        <p>30 días para cambiar tu talle o color sin costo extra.</p>
+        <span class="wl__code">02 / 04</span>
+      </article>
+      <article class="wl" style="--r:-.8deg">
+        <span class="wl__top">Pago</span>
+        <h3>100% seguro</h3>
+        <p>Tarjetas, Mercado Pago y transferencia. Datos encriptados.</p>
+        <span class="wl__code">03 / 04</span>
+      </article>
+      <article class="wl" style="--r:1.8deg">
+        <span class="wl__top">Soporte</span>
+        <h3>Real, por WhatsApp</h3>
+        <p>De 9 a 19hs, todos los días hábiles. Te responde una persona.</p>
+        <span class="wl__code">04 / 04</span>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- COLECCIONES -->
-<section id="colecciones" class="collections">
-  <div class="wrap">
-    <p class="kicker reveal">Explorá</p>
-    <h2 class="headline reveal reveal-1">Comprá por colección</h2>
-  </div>
-  <div class="collections__grid">
-    <a class="collection reveal reveal-1" href="pages/tienda/productos.html?cat=hombre">
-      <div class="ph ph--fill ph--photo"><img src="assets/img/products/product-blazer-negro.jpg" alt="Colección Hombre" loading="lazy"></div>
-      <span class="collection__label">Hombre</span>
-    </a>
-    <a class="collection reveal reveal-2" href="pages/tienda/productos.html?cat=mujer">
-      <div class="ph ph--fill ph--photo"><img src="assets/img/products/product-vestido-seda.jpg" alt="Colección Mujer" loading="lazy"></div>
-      <span class="collection__label">Mujer</span>
-    </a>
-    <a class="collection reveal reveal-3" href="pages/tienda/productos.html?cat=accesorios">
-      <div class="ph ph--fill ph--photo"><img src="assets/img/products/product-lentes-sol.jpg" alt="Colección Accesorios" loading="lazy"></div>
-      <span class="collection__label">Accesorios</span>
-    </a>
+<section id="colecciones" class="fit">
+  <div class="fit__pin">
+    <div class="fit__head">
+      <p class="kicker">Explorá</p>
+      <h2 class="headline">Elegí tu <em>probador</em></h2>
+    </div>
+    <div class="fit__row" id="fitRow">
+      <a class="fit__p is-on" href="pages/tienda/productos.html?cat=hombre" data-tag="Entrar">
+        <img src="assets/img/campaign/campaign-promo.jpg" alt="Colección Hombre" loading="lazy" style="object-position:36% 20%">
+        <span class="fit__no">01</span><span class="fit__name">Hombre</span><span class="fit__sub">Sastrería, punto y lino</span>
+      </a>
+      <a class="fit__p" href="pages/tienda/productos.html?cat=mujer" data-tag="Entrar">
+        <img src="assets/img/campaign/campaign-hero.jpg" alt="Colección Mujer" loading="lazy" style="object-position:62% 18%">
+        <span class="fit__no">02</span><span class="fit__name">Mujer</span><span class="fit__sub">Seda, trench y cuero</span>
+      </a>
+      <a class="fit__p" href="pages/tienda/productos.html?cat=accesorios" data-tag="Entrar">
+        <img class="fit__obj" src="assets/img/products/product-cartera-cuero.jpg" alt="Colección Accesorios" loading="lazy">
+        <span class="fit__no">03</span><span class="fit__name">Accesorios</span><span class="fit__sub">Cuero curtido a mano</span>
+      </a>
+    </div>
   </div>
 </section>
 
 <!-- DESTACADOS -->
-<section id="destacados" class="catalog">
-  <div class="wrap">
-    <p class="kicker reveal">Selección</p>
-    <div class="catalog__head reveal reveal-1">
-      <h2 class="headline">Destacados de la temporada</h2>
+<section id="destacados" class="rail">
+  <div class="rail__pin">
+    <div class="rail__head">
+      <div><p class="kicker">Selección</p><h2 class="headline">El perchero de <em>la temporada</em></h2></div>
       <a href="pages/tienda/productos.html" class="btn btn--ghost">Ver todo el catálogo</a>
     </div>
-    <div class="carousel" id="featuredCarousel">
-      <div class="carousel__track" id="featuredGrid">
-        <!-- Los productos se generan dinámicamente desde assets/js/modules/data.js (array FEATURED_IDS) -->
-      </div>
+    <div class="rail__rod" aria-hidden="true"></div>
+    <div class="rail__track" id="railTrack"></div>
+    <div class="rail__hud">
+      <span class="rail__num" id="railNum">01 <small>/ 06</small></span>
+      <span class="rail__name" id="railName">&nbsp;</span>
+      <span class="rail__meta" id="railMeta">&nbsp;</span>
+      <a class="rail__go" id="railGo" href="pages/tienda/productos.html">Ver prenda →</a>
     </div>
   </div>
 </section>
 
 <!-- BANNER PROMO -->
 <section id="nosotros" class="promo">
-  <div class="promo__art reveal">
+  <div class="promo__art">
     <div class="ph ph--fill ph--photo">
       <img src="assets/img/campaign/campaign-promo.jpg" alt="Campaña NOEMA de la colección cápsula" loading="lazy">
     </div>
+    <svg class="promo__thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath" d="M100 0 C 78 22, 112 38, 90 58 S 104 88, 100 100"/></svg>
   </div>
-  <div class="promo__copy reveal reveal-1">
+  <div class="promo__copy">
     <p class="kicker">Edición limitada</p>
-    <h2 class="headline">Colección cápsula<br>otoño 2026</h2>
+    <h2 class="headline">Colección cápsula<br><em>otoño 2026</em></h2>
     <p>Lana merino, seda natural y cuero curtido a mano en un guardarropa cápsula pensado para durar toda la temporada. Piezas numeradas, stock limitado.</p>
+    <div class="promo__count"><b id="capNum">037</b><span>/ 120<br>piezas numeradas</span></div>
     <a href="pages/tienda/productos.html" class="btn btn--primary">Descubrir cápsula</a>
   </div>
 </section>
 
 <!-- TESTIMONIOS -->
 <section class="reviews">
-  <div class="wrap">
-    <p class="kicker reveal">Clientes</p>
-    <h2 class="headline reveal reveal-1">Lo que dicen de NOEMA</h2>
-    <div class="reviews__grid">
-      <article class="review reveal reveal-1">
-        <div class="review__stars">★★★★★</div>
-        <p>“Pedí un talle y llegó impecable en 48hs. La calidad de la tela superó lo que esperaba por el precio.”</p>
-        <span class="review__author">Martina R. · Compra verificada</span>
+  <div class="reviews__rod" aria-hidden="true"></div>
+  <div class="wrap reviews__in">
+    <div class="reviews__head">
+      <p class="kicker">Clientes</p>
+      <h2 class="headline">Lo que dicen<br>de <em>NOEMA</em></h2>
+    </div>
+    <div class="reviews__tags">
+      <article class="rt" style="--r:-2.4deg;--len:6vh;--d:0s">
+        <span class="rt__string"></span>
+        <div class="rt__card"><i></i>
+          <div class="review__stars">★★★★★</div>
+          <p>“Pedí un talle y llegó impecable en 48hs. La calidad de la tela superó lo que esperaba por el precio.”</p>
+          <span class="review__author">Martina R. · Compra verificada</span>
+        </div>
       </article>
-      <article class="review reveal reveal-2">
-        <div class="review__stars">★★★★★</div>
-        <p>“Cambié el talle sin costo y sin vueltas. El soporte por WhatsApp responde rapidísimo.”</p>
-        <span class="review__author">Ignacio P. · Compra verificada</span>
+      <article class="rt" style="--r:1.6deg;--len:16vh;--d:-1.4s">
+        <span class="rt__string"></span>
+        <div class="rt__card"><i></i>
+          <div class="review__stars">★★★★★</div>
+          <p>“Cambié el talle sin costo y sin vueltas. El soporte por WhatsApp responde rapidísimo.”</p>
+          <span class="review__author">Ignacio P. · Compra verificada</span>
+        </div>
       </article>
-      <article class="review reveal reveal-3">
-        <div class="review__stars">★★★★★</div>
-        <p>“La colección cápsula es otro nivel. Ya es mi tercera compra y siempre llega antes de lo prometido.”</p>
-        <span class="review__author">Sol A. · Compra verificada</span>
+      <article class="rt" style="--r:-1deg;--len:10vh;--d:-2.6s">
+        <span class="rt__string"></span>
+        <div class="rt__card"><i></i>
+          <div class="review__stars">★★★★★</div>
+          <p>“La colección cápsula es otro nivel. Ya es mi tercera compra y siempre llega antes de lo prometido.”</p>
+          <span class="review__author">Sol A. · Compra verificada</span>
+        </div>
       </article>
     </div>
   </div>
@@ -270,18 +290,15 @@
 
 <!-- NEWSLETTER -->
 <section class="newsletter">
-  <div class="wrap">
-    <div class="newsletter__box reveal">
-      <div>
-        <h2 class="headline">Sumate a la lista</h2>
-        <p>Enterate primero de nuevos lanzamientos y descuentos exclusivos.</p>
-      </div>
-      <form class="newsletter__form" id="newsletterForm">
-        <input type="email" placeholder="tu@email.com" required aria-label="Email">
-        <button type="submit" class="btn btn--primary">Suscribirme</button>
-      </form>
-    </div>
-    <p style="font-size:12px; margin-top:10px; opacity:.65; text-align:center;"><em>Sitio de demostración: el email no se guarda ni se envía a ningún servidor real.</em></p>
+  <div class="wrap newsletter__in">
+    <p class="kicker">Lista de NOEMA</p>
+    <h2 class="newsletter__title">Sumate a <em>la lista</em></h2>
+    <p class="newsletter__lead">Enterate primero de nuevos lanzamientos y descuentos exclusivos.</p>
+    <form class="newsletter__form" id="newsletterForm" novalidate>
+      <input type="email" placeholder="tu@email.com" required aria-label="Email" autocomplete="email">
+      <button type="submit" class="btn btn--primary">Suscribirme</button>
+    </form>
+    <p class="newsletter__note"><em>Sitio de demostración: el email no se guarda ni se envía a ningún servidor real.</em></p>
   </div>
 </section>
 
@@ -359,5 +376,6 @@
 <div class="toast" id="toast"></div>
 
 <script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/fx.js"></script>
 </body>
 </html>

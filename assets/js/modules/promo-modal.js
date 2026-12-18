@@ -1,4 +1,5 @@
 import { $ } from './dom.js';
+import { emailError, showEmailError, clearEmailError } from './email-check.js';
 
 const modal = $('#promoModal');
 
@@ -23,7 +24,9 @@ if (modal) {
     $('#promoForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = e.target.querySelector('input[type="email"]');
-      if (!input.checkValidity()) { input.classList.add('is-invalid'); return; }
+      const err = emailError(input.value);
+      if (err) { showEmailError(input, err); return; }
+      clearEmailError(input);
       clearTimeout(timer);
       modal.classList.add('is-success');
       localStorage.setItem(SEEN_KEY, '1');

@@ -4,7 +4,7 @@ import { PRODUCTS } from './admin-store.js';
 import { initCursor } from './cursor.js';
 
 window.addEventListener('load', () => {
-  setTimeout(() => $('#preloader').classList.add('is-hidden'), 400);
+  setTimeout(() => $('#preloader').classList.add("is-hidden"), 1100);
 });
 
 initCursor();
