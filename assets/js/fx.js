@@ -7,7 +7,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 76;
 const desktop = () => innerWidth > 760;
 /* probador y perchero quedan fijos también en celular, si la pantalla tiene alto suficiente */
-const fijo = () => desktop() || (innerHeight >= 560 && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+const fijo = () => desktop() || (innerHeight >= 500 && CSS.supports('height', '100svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches);
 document.documentElement.classList.toggle('fijo', fijo());
 addEventListener('resize', () => document.documentElement.classList.toggle('fijo', fijo()));
 
