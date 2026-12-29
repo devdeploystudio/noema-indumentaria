@@ -6,6 +6,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 76;
 const desktop = () => innerWidth > 760;
+/* probador y perchero quedan fijos también en celular, si la pantalla tiene alto suficiente */
+const fijo = () => desktop() || (innerHeight >= 560 && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.documentElement.classList.toggle('fijo', fijo());
+addEventListener('resize', () => document.documentElement.classList.toggle('fijo', fijo()));
 
 /* progreso de una sección alta con contenido fijo (0 al entrar, 1 al salir) */
 function progress(section) {
@@ -25,7 +29,7 @@ function setPanel(i) {
 }
 panels.forEach((p, k) => p.addEventListener('mouseenter', () => { if (desktop()) setPanel(k); }));
 function updateFit() {
-  if (!fit || !desktop()) return;
+  if (!fit || !fijo()) return;
   const i = Math.min(panels.length - 1, Math.floor(progress(fit) * panels.length * 0.999));
   if (i !== fitIdx && !fit.matches(':hover')) setPanel(i);
   else if (i !== fitIdx && lastFit !== i) setPanel(i);
@@ -57,7 +61,7 @@ if (track) {
 /* todas las perchas miden lo mismo: el gancho tiene un alto fijo y cada prenda sale a la escala que le toca */
 function fitHangers() {
   const P = innerHeight - navH();
-  const maxH = desktop() ? P * 0.6 : innerWidth * 0.95;
+  const maxH = desktop() ? P * 0.6 : fijo() ? Math.min(P * 0.46, innerWidth * 0.95) : innerWidth * 0.95;
   const ids = railItems.map((el) => el.dataset.id);
   const hook = Math.min(...ids.map((id) => maxH * HANG[id].hk));
   railItems.forEach((el, i) => {
@@ -84,7 +88,7 @@ function setRail(i) {
   $('#railGo').href = `pages/tienda/producto.html?id=${p.id}`;
 }
 function updateRail() {
-  if (!rail || !railItems.length || !desktop()) return;
+  if (!rail || !railItems.length || !fijo()) return;
   const p = progress(rail);
   const n = railItems.length - 1;
   const ctr = (el) => el.offsetLeft + el.offsetWidth / 2;
